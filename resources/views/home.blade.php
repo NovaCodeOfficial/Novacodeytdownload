@@ -145,20 +145,42 @@
         @if(session('analysis'))
             @php
                 $result = session('analysis');
+                $metadata = $result['metadata'];
+                $source = $result['source'];
             @endphp
 
             <div class="result-box">
                 <h2>Analysis Result</h2>
 
-                @if($result['success'])
-                    <p> Status: Successfully analyzed</p>
-                    <p>URL: {{ $result['url'] }}</p>
-                    <p>Domain: {{ $result['host'] }}</p>
-                    <p>Protocol: {{ $result['scheme'] }}</p>
-                    <p>Path: {{ $result['path'] }}</p>
-                @else
-                    <p>{{ $result['message'] }}</p>
-                @endif
+                <p>
+                    Status:
+                    {{ $metadata['success'] ? 'Successfully analyzed' : 'Failed' }}
+                </p>
+
+                <p>
+                    Platform: {{ $source['name'] }}
+                </p>
+
+                <p>
+                    Domain: {{ $metadata['host'] }}
+                </p>
+
+                <p>
+                    URL: {{ $metadata['url'] }}
+                </p>
+
+                <p>
+                    Protocol: {{ $metadata['scheme'] }}
+                </p>
+
+                <p>
+                    Path: {{ $metadata['path'] }}
+                </p>
+
+                <p>
+                    Source status:
+                    {{ $source['supported'] ? 'Recognized' : 'Unknown source' }}
+                </p>
             </div>
         @endif
 
