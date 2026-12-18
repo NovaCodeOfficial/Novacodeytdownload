@@ -71,25 +71,6 @@
             border-radius: 8px;
         }
 
-        .result-box {
-            margin-top: 25px;
-            padding: 20px;
-            border-radius: 10px;
-            background: #f9fafc;
-            border: 1px solid #e5e7eb;
-            text-align: left;
-        }
-
-        .result-box h2 {
-            font-size: 20px;
-            margin-bottom: 12px;
-        }
-
-        .result-box p {
-            margin-bottom: 8px;
-            color: #444;
-        }
-
         footer {
             text-align: center;
             padding: 30px;
@@ -101,6 +82,34 @@
                 width: 100%;
                 margin-bottom: 12px;
             }
+        }
+
+        .result-box {
+            margin: 30px auto;
+            padding: 24px;
+            max-width: 650px;
+            background: #181818;
+            border: 1px solid #333;
+            border-radius: 14px;
+            color: white;
+            text-align: left;
+        }
+
+        .result-box h2 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .result-box p {
+            padding: 10px;
+            margin: 8px 0;
+            background: #252525;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .result-box p:first-of-type {
+            color: #4ade80;
         }
     </style>
 </head>
