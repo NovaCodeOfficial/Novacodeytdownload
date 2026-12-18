@@ -1,21 +1,12 @@
-
 <?php
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
-class DownloaderController extends Controller
+class HomeController extends Controller
 {
-    public function analyze(Request $request)
+    public function index()
     {
-        $validated = $request->validate([
-            'url' => ['required', 'url', 'max:2048'],
-        ]);
-
-        return back()->with(
-            'success',
-            'URL berhasil divalidasi!'
-        );
+        return view('home');
     }
 }
+EOF
