@@ -71,6 +71,25 @@
             border-radius: 8px;
         }
 
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f9fafc;
+            border: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .result-box h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .result-box p {
+            margin-bottom: 8px;
+            color: #444;
+        }
+
         footer {
             text-align: center;
             padding: 30px;
@@ -113,6 +132,26 @@
 
             <button type="submit">Analyze</button>
         </form>
+
+        @if(session('analysis'))
+            @php
+                $result = session('analysis');
+            @endphp
+
+            <div class="result-box">
+                <h2>Analysis Result</h2>
+
+                @if($result['success'])
+                    <p> Status: Successfully analyzed</p>
+                    <p>URL: {{ $result['url'] }}</p>
+                    <p>Domain: {{ $result['host'] }}</p>
+                    <p>Protocol: {{ $result['scheme'] }}</p>
+                    <p>Path: {{ $result['path'] }}</p>
+                @else
+                    <p>{{ $result['message'] }}</p>
+                @endif
+            </div>
+        @endif
 
         @if($errors->any())
             <p style="color:red; margin-top: 15px; margin-bottom: 0;">
