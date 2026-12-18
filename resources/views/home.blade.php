@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -102,17 +101,30 @@
 
     <div class="download-box">
 
-        <form>
+        <form action="{{ route('download.analyze') }}" method="POST">
+            @csrf
+
             <input
                 type="url"
+                name="url"
                 placeholder="Paste URL here..."
                 required
             >
 
-            <button type="button">
-                Analyze
-            </button>
+            <button type="submit">Analyze</button>
         </form>
+
+        @if($errors->any())
+            <p style="color:red; margin-top: 15px; margin-bottom: 0;">
+                {{ $errors->first() }}
+            </p>
+        @endif
+
+        @if(session('success'))
+            <p style="color:green; margin-top: 15px; margin-bottom: 0;">
+                {{ session('success') }}
+            </p>
+        @endif
 
     </div>
 
