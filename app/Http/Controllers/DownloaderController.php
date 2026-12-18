@@ -5,21 +5,27 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Services\Downloader\MetadataService;
+use App\Services\Downloader\SourceDetector;
 
 class DownloaderController extends Controller
 {
     public function analyze(
         Request $request,
-        MetadataService $metadataService
+        MetadataService $metadataService,
+        SourceDetector $sourceDetector
     ) {
         $validated = $request->validate([
             'url' => ['required', 'url', 'max:2048'],
         ]);
 
-        $result = $metadataService->analyze(
-            $validated['url']
-        );
+        $url = $validated['url'];
 
-        return back()->with('analysis', $result);
+        $metadata = $metadataService->analyze($url);
+        $source = $sourceDetector->detect($url);
+
+        return back()->with('analysis', [
+            'metadata' => $metadata,
+            'source' => $source,
+        ]);
     }
 }
